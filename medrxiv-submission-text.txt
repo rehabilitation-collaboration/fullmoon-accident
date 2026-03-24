@@ -1,0 +1,62 @@
+========================================
+medRxiv Submission Guide: Full Moon × Traffic Accidents
+========================================
+
+■ Subject Area: Epidemiology
+
+■ Title:
+Full Moon and Nighttime Traffic Accidents in Japan: A Cloud Cover Threshold Effect Revealed by 1.88 Million Police Records
+
+■ Authors:
+  Name: Mizuki Shirai
+  Degree: MHS
+  Email: reha-collab@manabu-lab.com (※ gmailは公開されるので使わない)
+  Institution: Specified Nonprofit Corporation Rehabilitation Collaboration, Suita, Osaka, Japan
+  ORCID: 0009-0005-3615-0670
+  → [I AM THIS AUTHOR] ボタンを押す。Email/所属は手動修正が必要
+
+■ Abstract:
+(manuscript.md の Abstract セクションをコピペ。±記号は &plusmn; で入力)
+
+Background: The belief that full moons increase traffic accidents persists in popular culture, yet the scientific evidence is contradictory. Two recent large-scale studies report opposing findings: a 4% increase in emergency ambulance transport during full moons in Japan versus a 5% decrease in pedestrian fatalities in the United States. A critical gap in the literature is the failure to account for cloud cover, which determines whether moonlight actually reaches the ground.
+
+Methods: We conducted a retrospective ecological study using individual-level traffic accident records from the Japanese National Police Agency (2019-2024; N=1,884,793 total; 343,480 nighttime accidents). Lunar variables (illumination, altitude, phase) were computed via PyEphem for each accident's date and location. Cloud cover was obtained from 50 Japan Meteorological Agency surface stations matched to accidents by proximity. A time-stratified case-crossover design with conditional Poisson regression estimated rate ratios (RR) for full moon nights, adjusting for cloud cover and holidays (alpha=0.05, two-sided). Subgroup analyses examined accident category (pedestrian, bicycle, motorcycle, car-car, single-vehicle), age group, and cloud cover thresholds. Sensitivity analyses assessed robustness to weather station distance, COVID-19 period exclusion, alternative cloud cover sources, and cloud-stratified subgroup stability.
+
+Results: Overall, no significant full moon effect was observed (RR=0.990, 95% CI 0.976-1.004; P=0.165). However, exploratory stratification by cloud cover revealed a bidirectional threshold effect: on nights with moderate-to-clear skies (cloud cover <=7 tenths), full moon was associated with a 6.1% increase in accidents (RR=1.061, 95% CI 1.036-1.086; P<0.001; N=158,104), while on heavily overcast nights (cloud cover >7 tenths), full moon was associated with an 8.0% decrease (RR=0.920, 95% CI 0.899-0.942; P<0.001; N=149,558). This nonlinear threshold effect was not captured by a linear moon phase x cloud cover interaction term (P=0.191) but was confirmed by B-spline nonlinearity testing (likelihood ratio P<0.001; AIC difference 123.7) and replicated in a split-half temporal validation (2019-2022 vs. 2023-2024). No significant full moon effect was found in any accident category or age subgroup without cloud cover stratification. The cloud-stratified findings were robust across all sensitivity analyses, including COVID-19 period exclusion and weather station distance restrictions.
+
+Conclusions: The full moon's association with traffic accident frequency depends on whether moonlight reaches the ground. The opposing findings in prior literature are consistent with uncontrolled cloud cover acting as an effect modifier. These results suggest that the net overall null effect masks a genuine moonlight-dependent signal, potentially reconciling the apparent contradiction between previous studies.
+
+■ Keywords:
+full moon, traffic accidents, cloud cover, case-crossover, moonlight, effect modification, Japan
+
+■ License: CC BY 4.0
+
+■ Clinical Protocols: (空欄 — clinical trialではない)
+
+■ Data Availability Statement:
+All analysis code and data processing pipelines are available at https://github.com/rehabilitation-collaboration/fullmoon-accident. The NPA traffic accident data are publicly available from https://www.npa.go.jp/publications/statistics/koutsuu/opendata/index_opendata.html. JMA meteorological data are publicly available from https://www.data.jma.go.jp/gmd/risk/obsdl/.
+
+■ Conflict of Interest: None declared per ICMJE guidelines.
+
+■ Funding: No external funding.
+
+■ PDF: output/manuscript.pdf をアップロード
+
+========================================
+投稿手順メモ
+========================================
+
+1. https://www.medrxiv.org/submit にアクセス
+2. "New Manuscript" を選択
+3. Subject Area: Epidemiology を選択
+4. Title, Authors, Abstract をこのファイルからコピペ
+   - Abstract内の特殊文字に注意: ±→&plusmn;, ≤→<=, ×→x で入力
+   - αは alpha と書き換え済み
+5. Author画面: [I AM THIS AUTHOR] ボタンを押す
+   - Email: reha-collab@manabu-lab.com に手動修正
+   - Institution: 自動入力は短縮形→正式名称に手動修正
+   - ORCID: 0009-0005-3615-0670
+6. License: CC BY 4.0
+7. PDF をアップロード (output/manuscript.pdf)
+8. Clinical Protocols: 空欄
+9. Confirm & Submit
