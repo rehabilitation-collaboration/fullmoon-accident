@@ -1,0 +1,40 @@
+# Full Moon x Traffic Accidents Analysis
+# Python >= 3.10
+
+# Core data processing
+pandas>=2.0.0
+numpy>=1.24.0
+pyarrow>=12.0.0        # Parquet support
+
+# Astronomical calculations
+ephem>=4.1.3           # PyEphem for lunar phase/position calculations
+
+# Spatial matching
+scikit-learn>=1.3.0    # BallTree for haversine nearest-station lookup
+
+# Web requests for data download
+requests>=2.31.0
+beautifulsoup4>=4.12.0  # HTML parsing for JMA scraping (fallback)
+lxml>=4.9.0            # Fast HTML/XML parser for BeautifulSoup
+
+# Progress reporting
+tqdm>=4.66.0
+
+# Statistical analysis (Phase 3)
+scipy>=1.11.0
+statsmodels>=0.14.0    # Conditional logistic regression, NB regression, HAC SE
+
+# Visualization (Phase 2+)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Jupyter notebooks
+jupyter>=1.0.0
+ipykernel>=6.25.0
+
+# Optional: parallel processing speedup for 03_lunar_calc.py
+# (multiprocessing is in stdlib, no extra install needed)
+
+# Development / testing
+pytest>=7.4.0
+black>=23.0.0

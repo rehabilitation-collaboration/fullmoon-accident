@@ -30,7 +30,7 @@ This contradiction has not been resolved. The key gap: no study has simultaneous
 ---
 
 ### Phase 0: Benchmark Literature Collection (parallel with Phase 1)
-- [ ] Collect PDFs of 8 core papers (Onozuka 2018, Tyndall 2025, Redelmeier 2017, Chambat 2021, Cerri 2023, Rotton & Kelly 1985 meta, Knott 2024, Windsperger 2026)
+- [ ] Collect PDFs of 8 core papers (Onozuka 2018, Tyndall 2025, Redelmeier 2017, Chambat 2021, Cerri 2023, Rotton & Kelly 1985 meta, Iio & Lord 2024, Windsperger 2026)
 - [ ] Read and summarize each in LITERATURE.md (data, methods, results, limitations)
 - [ ] Create citation map for Introduction (which paper cited in which paragraph)
 - [ ] Identify the exact statistical methods to replicate/extend
