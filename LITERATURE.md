@@ -48,7 +48,7 @@ Time-stratified case-crossover study using conditional Poisson regression. Full 
 Conditional Poisson regression within time-stratified case-crossover design. Attributable fraction calculated from pooled adjusted relative risks.
 
 ### Key Results
-- Pooled adjusted RR for full moon nights: **1.042** (95% CI: 1.021–1.064)
+- Pooled adjusted RR for full moon nights: **1.042** (95% CI: 1.021–1.063)
 - **4.03%** (95% CI: 2.06–5.93%) of cases attributable to full moon nights (~1,192 cases over study period)
 - Subgroup effects: males, individuals aged ≥40 years, and incidents occurring before midnight showed stronger associations
 - No significant interaction with weather conditions reported
@@ -89,7 +89,7 @@ OLS and negative binomial panel regressions with night fixed effects. Moonlight 
 
 ### Key Results
 - **−5%** fewer nighttime pedestrian deaths on the brightest full moon nights vs. new moon nights
-- Effect strongest in rural areas with low artificial light: up to **−40%** in the lowest artificial-light areas
+- Effect strongest in rural areas with low artificial light: up to **−39%** in the lowest artificial-light areas
 - Effect attenuates in high-artificial-light urban areas (illumination substitution)
 - Mechanism: moonlight improves driver visibility of pedestrians; effect not due to behavioral change in pedestrians
 
