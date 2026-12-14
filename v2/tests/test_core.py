@@ -89,6 +89,20 @@ class TestConditionalPoisson(unittest.TestCase):
         self.assertIn(0, set(d.stratum))
         self.assertNotIn(1, set(d.stratum))
 
+    def test_cluster_robust_covariance_matches_poisson_with_one_indicator_per_stratum(self):
+        d = stats.informative(simulated())
+        d["cl"] = np.arange(len(d)) % 7  # clusters that cut across strata, as lunar cycles do
+        fit = stats.conditional_poisson(d, ["fm", "x2"], cluster="cl")
+        X = pd.concat([d[["fm", "x2"]].astype(float), pd.get_dummies(d.stratum, dtype=float)], axis=1)
+        glm = sm.GLM(d["count"].astype(float), X, family=sm.families.Poisson()).fit(
+            cov_type="cluster", cov_kwds={"groups": d["cl"].to_numpy(), "use_correction": False})
+        G = 7
+        np.testing.assert_allclose(fit["V"] * (G - 1) / G, glm.cov_params().loc[["fm", "x2"], ["fm", "x2"]].to_numpy(),
+                                   rtol=1e-6)
+        self.assertEqual(fit["df_t"], G - 1)
+        c = stats.contrast(fit, {"fm": 1})
+        self.assertGreater(c["hi"] / c["rr"], np.exp(1.96 * c["se"]))  # t on G-1 df is wider than the normal
+
     def test_contrast_of_two_terms_uses_their_covariance(self):
         d = stats.informative(simulated())
         fit = stats.conditional_poisson(d, ["fm", "x2"])

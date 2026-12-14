@@ -31,7 +31,7 @@ CLOUD_COLS = ["full_moon", "cloudy", "full_moon_x_cloudy", "holiday", "pre_holid
 def fit_facts(fit: dict, d: pd.DataFrame) -> dict:
     fm = d["full_moon"] == 1
     return {"phi": fit["phi"], "df_resid": fit["df_resid"], "llf": fit["llf"], "events": fit["n_events"],
-            "rows": fit["n_rows"], "strata": fit["n_strata"], "full_moon_rows": int(fm.sum()),
+            "rows": fit["n_rows"], "strata": fit["n_strata"], "clusters": fit["n_clusters"], "full_moon_rows": int(fm.sum()),
             "full_moon_events": int(d.loc[fm, "count"].sum())}
 
 
@@ -48,7 +48,7 @@ def national_counts(nights: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
 
 def fit_main(t: pd.DataFrame) -> dict:
     d = stats.informative(t)
-    f = stats.conditional_poisson(d, MAIN_COLS)
+    f = stats.conditional_poisson(d, MAIN_COLS, cluster="lunation")
     return {"full_moon": stats.contrast(f, {"full_moon": 1}), **fit_facts(f, d), "dropped": dropped(t, d)}
 
 
@@ -56,7 +56,7 @@ def station_counts(nights: pd.DataFrame, acc: pd.DataFrame, sn: pd.DataFrame) ->
     """One row per station and night with a cloud value; count = accidents whose nearest station it is."""
     cnt = acc.groupby(["station_id", "night"]).size().rename("count").reset_index()
     t = sn.dropna(subset=["cloud"]).merge(
-        nights[["night", "full_moon", "holiday", "pre_holiday", "stratum", "year"]], on="night")
+        nights[["night", "full_moon", "holiday", "pre_holiday", "stratum", "year", "lunation"]], on="night")
     t = t.merge(cnt, on=["station_id", "night"], how="left")
     t["count"] = t["count"].fillna(0).astype(int)
     t["cloudy"] = (t["cloud"] > C.CLOUD_SPLIT).astype(int)
@@ -67,7 +67,7 @@ def station_counts(nights: pd.DataFrame, acc: pd.DataFrame, sn: pd.DataFrame) ->
 
 def fit_cloud(t: pd.DataFrame) -> dict:
     d = stats.informative(t)
-    f = stats.conditional_poisson(d, CLOUD_COLS)
+    f = stats.conditional_poisson(d, CLOUD_COLS, cluster="lunation")
     groups = {}
     for name, flag in (("clear_le7", 0), ("cloudy_gt7", 1)):
         g = d[d["cloudy"] == flag]

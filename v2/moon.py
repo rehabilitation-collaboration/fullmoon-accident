@@ -12,12 +12,19 @@ def illuminated_fraction(date: pd.Timestamp) -> float:
     return float(moon.moon_phase)
 
 
+def lunation(date: pd.Timestamp) -> str:
+    """The lunar cycle of the date: the day (UTC) of the last new moon before 21:00 JST of the date."""
+    d = ephem.Date(date.strftime("%Y/%m/%d") + f" {C.MOON_HOUR_UTC:02d}:00:00")
+    return str(ephem.Date(ephem.previous_new_moon(d)).datetime().date())
+
+
 def night_table(holiday_code: pd.Series) -> pd.DataFrame:
     """One row per study night: full moon, holiday marks and the time stratum."""
     nights = pd.date_range(C.FIRST_NIGHT, C.LAST_NIGHT, freq="D")
     t = pd.DataFrame({"night": nights})
     t["moon_fraction"] = [illuminated_fraction(d) for d in nights]
     t["full_moon"] = (t["moon_fraction"] >= C.FULL_MOON_FRACTION).astype(int)
+    t["lunation"] = [lunation(d) for d in nights]
     code = t["night"].map(holiday_code)
     if code.isna().any():
         raise ValueError(f"{int(code.isna().sum())} study nights have no holiday code")

@@ -8,7 +8,7 @@ Those strata do carry information in a Poisson model, so dropping them changes t
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize_scalar
-from scipy.stats import norm
+from scipy.stats import norm, t as student_t
 import statsmodels.api as sm
 
 import config as C
@@ -21,8 +21,12 @@ def informative(d: pd.DataFrame) -> pd.DataFrame:
     return d[keep].reset_index(drop=True)
 
 
-def conditional_poisson(d: pd.DataFrame, cols: list[str], max_iter: int = 100) -> dict:
-    """Newton-Raphson on the conditional (within-stratum multinomial) likelihood."""
+def conditional_poisson(d: pd.DataFrame, cols: list[str], cluster: str | None = None, max_iter: int = 100) -> dict:
+    """Newton-Raphson on the conditional (within-stratum multinomial) likelihood.
+
+    V is the covariance used for inference: with cluster (a column of d), the cluster-robust sandwich built from the
+    per-row scores (x - stratum mean) * (y - mu), times G/(G-1), with t on G-1 degrees of freedom in contrast();
+    without it, the model covariance scaled by the Pearson dispersion."""
     X = d[cols].astype(float).to_numpy()
     y = d["count"].astype(float).to_numpy()
     g, _ = pd.factorize(d["stratum"])
@@ -48,8 +52,15 @@ def conditional_poisson(d: pd.DataFrame, cols: list[str], max_iter: int = 100) -
     pos = mu > 0
     phi = float(((y[pos] - mu[pos]) ** 2 / mu[pos]).sum() / df_resid)
     llf = float((y[pos] * np.log(p[pos])).sum())
-    return {"cols": list(cols), "b": b, "V_model": V, "V": V * phi, "phi": phi, "df_resid": int(df_resid),
-            "llf": llf, "n_rows": len(y), "n_strata": int(G), "n_events": int(y.sum())}
+    out = {"cols": list(cols), "b": b, "V_model": V, "V": V * phi, "phi": phi, "df_resid": int(df_resid),
+           "llf": llf, "n_rows": len(y), "n_strata": int(G), "n_events": int(y.sum())}
+    if cluster is not None:
+        c, _ = pd.factorize(d[cluster])
+        n_c = int(c.max() + 1)
+        S = np.zeros((n_c, k))
+        np.add.at(S, c, Z * (y - mu)[:, None])
+        out.update(V=n_c / (n_c - 1) * V @ (S.T @ S) @ V, n_clusters=n_c, df_t=n_c - 1)
+    return out
 
 
 def contrast(fit: dict, weights: dict) -> dict:
@@ -58,8 +69,11 @@ def contrast(fit: dict, weights: dict) -> dict:
     est = float(c @ fit["b"])
     se = float(np.sqrt(c @ fit["V"] @ c))
     se_model = float(np.sqrt(c @ fit["V_model"] @ c))
-    return {"rr": float(np.exp(est)), "lo": float(np.exp(est - C.Z95 * se)), "hi": float(np.exp(est + C.Z95 * se)),
-            "p": float(2 * norm.sf(abs(est / se))), "log_rr": est, "se": se, "se_model": se_model}
+    df = fit.get("df_t")
+    crit = float(student_t.ppf(0.975, df)) if df else C.Z95
+    p = float(2 * (student_t.sf(abs(est / se), df) if df else norm.sf(abs(est / se))))
+    return {"rr": float(np.exp(est)), "lo": float(np.exp(est - crit * se)), "hi": float(np.exp(est + crit * se)),
+            "p": p, "log_rr": est, "se": se, "se_model": se_model}
 
 
 def negative_binomial(d: pd.DataFrame, cols: list[str]) -> dict:
