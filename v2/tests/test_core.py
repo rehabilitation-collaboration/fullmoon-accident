@@ -98,5 +98,21 @@ class TestConditionalPoisson(unittest.TestCase):
         self.assertAlmostEqual(c["rr"], np.exp(fit["b"].sum()), places=12)
 
 
+class TestNegativeBinomial(unittest.TestCase):
+    def test_alpha_of_simulated_overdispersed_counts_is_recovered(self):
+        rng = np.random.default_rng(7)
+        alpha, rows = 0.1, []
+        for s in range(40):  # 20 rows per stratum: the per-stratum means bias alpha down by about 1/20 only
+            mu0 = rng.uniform(80, 200)
+            for _ in range(20):
+                fm = int(rng.random() < 0.25)
+                mu = mu0 * np.exp(-0.05 * fm)
+                rows.append((s, fm, 0, 0, rng.negative_binomial(1 / alpha, 1 / (1 + alpha * mu))))
+        d = pd.DataFrame(rows, columns=["stratum", "full_moon", "holiday", "pre_holiday", "count"])
+        got = stats.negative_binomial(d, ["full_moon"])
+        self.assertTrue(0.07 < got["alpha"] < 0.14, got["alpha"])
+        self.assertTrue(got["lo"] < np.exp(-0.05) < got["hi"], got)
+
+
 if __name__ == "__main__":
     unittest.main()

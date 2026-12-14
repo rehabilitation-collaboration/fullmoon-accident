@@ -68,6 +68,7 @@ UNUSED_CLOUD_FILES = {"47682", "47784", "47632", "47648", "47762"}
 # Sensitivity analyses.
 COVID_YEARS = (2020, 2021)
 NEAR_KM = 30.0
+NB_LOG_ALPHA_BOUNDS = (-12.0, 3.0)  # search range of log(alpha) for the negative binomial
 EARTH_RADIUS_KM = 6371.0
 
 ALPHA = 0.05

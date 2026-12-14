@@ -7,6 +7,7 @@ Those strata do carry information in a Poisson model, so dropping them changes t
 """
 import numpy as np
 import pandas as pd
+from scipy.optimize import minimize_scalar
 from scipy.stats import norm
 import statsmodels.api as sm
 
@@ -62,13 +63,20 @@ def contrast(fit: dict, weights: dict) -> dict:
 
 
 def negative_binomial(d: pd.DataFrame, cols: list[str]) -> dict:
-    """NB2 with one indicator per stratum and the dispersion alpha estimated from the data."""
+    """NB2 with one indicator per stratum; alpha is the value that maximises the profile likelihood."""
     dummies = pd.get_dummies(d["stratum"], prefix="s", drop_first=False, dtype=float)
     X = pd.concat([d[cols].astype(float).reset_index(drop=True), dummies.reset_index(drop=True)], axis=1)
-    model = sm.NegativeBinomial(d["count"].astype(float).to_numpy(), X, loglike_method="nb2")
-    res = model.fit(disp=False, maxiter=500, method="bfgs")
-    res = model.fit(start_params=res.params, disp=False, maxiter=200, method="newton")
+    y = d["count"].astype(float).to_numpy()
+
+    def fit(alpha):
+        return sm.GLM(y, X, family=sm.families.NegativeBinomial(alpha=alpha)).fit()
+
+    opt = minimize_scalar(lambda la: -fit(np.exp(la)).llf, bounds=C.NB_LOG_ALPHA_BOUNDS, method="bounded",
+                          options={"xatol": 1e-6})
+    alpha = float(np.exp(opt.x))
+    if not opt.success or np.isclose(opt.x, C.NB_LOG_ALPHA_BOUNDS).any():
+        raise RuntimeError(f"negative binomial alpha not found inside the bounds (alpha={alpha})")
+    res = fit(alpha)
     b, se = float(res.params[cols[0]]), float(res.bse[cols[0]])
     return {"rr": float(np.exp(b)), "lo": float(np.exp(b - C.Z95 * se)), "hi": float(np.exp(b + C.Z95 * se)),
-            "p": float(2 * norm.sf(abs(b / se))), "alpha": float(res.params["alpha"]),
-            "converged": bool(res.mle_retvals.get("converged", False))}
+            "p": float(2 * norm.sf(abs(b / se))), "alpha": alpha, "llf": float(res.llf)}
