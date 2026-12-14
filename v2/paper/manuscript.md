@@ -6,9 +6,13 @@ Specified Nonprofit Corporation Rehabilitation Collaboration, Suita, Osaka, Japa
 
 Corresponding author: Mizuki Shirai, rehabilitation.collaboration@gmail.com. ORCID: 0009-0005-3615-0670
 
-## Notice of retraction and replacement
+## Notice of Retraction and Replacement
+
+Date of this notice: 15 December 2026.
 
 This article replaces the version posted on SSRN on 27 July 2026 (abstract 7157582), which is retracted. An audit in December 2026 found errors that changed its main conclusion. The cloud cover analyses used one national value per night instead of the cloud cover near each accident. Standard errors ignored overdispersion. The cut-off of 7 tenths had been chosen after seeing the results. The data counted dawn accidents as dark-night accidents, missed accidents reported late for December 2024, and misread some weather summaries. With these corrected, the reported 6.1% increase on clear full-moon nights is not seen. The analysis was planned again and redone, and the text was rewritten. The first version is kept in the repository under the tag v1.0-as-posted, and every corrected item is listed in CORRECTIONS.md there.
+
+End of Notice.
 
 ## Abstract
 
@@ -20,7 +24,7 @@ Results: There were 320,307 accidents, 27,845 of them on 190 full-moon nights. T
 
 Conclusions: Night-time injury accidents in Japan were neither more nor less frequent on full-moon nights. The small difference by cloud cover rests on a cut-off chosen after seeing earlier results and was not stable.
 
-Keywords: full moon; road traffic accidents; cloud cover; case-crossover; Japan
+Keywords: full moon; road traffic accidents; cloud cover; case-crossover; Japan.
 
 ## Introduction
 
@@ -46,7 +50,7 @@ Cloud cover came from the night weather summaries (18:00 to 06:00) of the Japan 
 
 ### Statistical analysis
 
-The main model counted accidents per night and compared full-moon nights with other nights in strata of year, month and weekday. It included indicators for public holidays and for days before a public holiday. Standard errors were multiplied by the square root of the Pearson dispersion, as described by Armstrong and colleagues [6]. The cloud model counted accidents per station and night, in strata of station, year, month and weekday. It included indicators for full moon, cloud cover above 7 tenths, their product and the two holiday terms. From it we took the rate ratio under each level of cloud cover and their ratio, which tests the difference. Strata with no accident or a single row carry no information and were dropped. We wrote the conditional likelihood out because a common implementation drops strata in which all counts are equal. Its estimates were checked against a Poisson model with one indicator per stratum. Analyses used Python 3.14.3, statsmodels 0.14.6 and PyEphem 4.2.1.
+The main model counted accidents per night and compared full-moon nights with other nights in strata of year, month and weekday. It included indicators for public holidays and for days before a public holiday. Standard errors were multiplied by the square root of the Pearson dispersion, as described by Armstrong and colleagues [6]. The cloud model counted accidents per station and night, in strata of station, year, month and weekday. It included indicators for full moon, cloud cover above 7 tenths, their product and the two holiday terms. From it we took the rate ratio under each level of cloud cover and their ratio, which tests the difference. Strata with no accident or a single row carry no information and were dropped. We wrote the conditional likelihood out because a common implementation drops strata in which all counts are equal. Its estimates were checked against a Poisson model with one indicator per stratum. Analyses used Python 3.14.3, SciPy 1.16.3, statsmodels 0.14.6 and PyEphem 4.2.1.
 
 ### Sensitivity analyses
 

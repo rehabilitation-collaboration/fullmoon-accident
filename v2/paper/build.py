@@ -31,7 +31,7 @@ FORMATS = {
 }
 
 CSS = """
-@page { size: A4; margin: 2.5cm; @bottom-center { content: counter(page); font-size: 10pt; } }
+@page { size: A4; margin: 2.5cm; }  /* no page numbers: they would split sentences in the PDF text */
 body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.55; color: #000; }
 h1 { font-size: 16pt; text-align: center; margin-bottom: 0.5em; }
 h2 { font-size: 14pt; margin-top: 1.5em; }

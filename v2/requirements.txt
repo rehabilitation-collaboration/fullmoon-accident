@@ -1,0 +1,10 @@
+# Package versions that ran the v2 analysis and built the paper (Python 3.14.3)
+pandas==3.0.1
+numpy==2.4.3
+pyarrow==23.0.1
+scipy==1.16.3
+statsmodels==0.14.6
+ephem==4.2.1
+matplotlib==3.10.8
+markdown==3.10.2
+weasyprint==68.1

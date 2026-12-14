@@ -21,16 +21,19 @@ The SHA-256 of every input file used is written to `results/results.json`.
 
 ## Run
 
-From the repository root, with the packages in `requirements.txt`:
+From the repository root, with Python 3.14.3 and the packages in `v2/requirements.txt`
+(the versions that ran this analysis):
 
 ```
 python -I v2/tests/test_core.py
 python -I v2/run.py --raw data/raw
 python -I v2/report.py
+python -I v2/paper/build.py
 ```
 
 `run.py` writes every number to `results/results.json`; `report.py` makes
-`results/table1.md` to `table3.md` and `results/figure1.png` from that file.
+`results/table1.md` to `table3.md` and `results/figure1.png` from that file,
+and `paper/build.py` writes the manuscript and its PDF with the numbers from that file.
 
 ## What the analysis does
 

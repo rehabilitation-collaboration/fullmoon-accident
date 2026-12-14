@@ -14,6 +14,7 @@ from pathlib import Path
 import ephem
 import numpy as np
 import pandas as pd
+import scipy
 from statsmodels import __version__ as sm_version
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -141,7 +142,7 @@ def main(raw: Path) -> dict:
                      "last_night": C.LAST_NIGHT},
         "inputs_sha256": fingerprints(raw),
         "software": {"python": sys.version.split()[0], "numpy": np.__version__, "pandas": pd.__version__,
-                     "statsmodels": sm_version, "ephem": ephem.__version__},
+                     "scipy": scipy.__version__, "statsmodels": sm_version, "ephem": ephem.__version__},
     }
     return results
 
