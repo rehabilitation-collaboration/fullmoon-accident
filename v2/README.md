@@ -41,9 +41,12 @@ and `paper/build.py` writes the manuscript and its PDF with the numbers from tha
 - Full moon: illuminated fraction at 21:00 JST of the night's date of 0.98 or more (geocentric).
 - Main analysis: nightly national counts, conditional Poisson regression with strata of
   year x month x weekday, separate marks for public holidays and days before a holiday,
-  standard errors scaled by the Pearson dispersion.
+  standard errors clustered by lunar cycle (nights from one new moon to the next; cluster-robust
+  sandwich times G/(G-1), t with G-1 degrees of freedom). The cloud analysis uses the same standard errors.
 - Cloud cover from the night summary text: the base values and weights of the first version,
-  read with 後 (then) as the outermost separator, then 一時 and 時々; notes such as
+  read with 後 (then) as the outermost separator, then 一時 and 時々 (後一時 and 後時々 take the
+  weights of 一時 and 時々); a part with no known word makes the text empty, other words beside a
+  known word are ignored; notes such as
   「、雷を伴う」 are dropped; text with an unknown word is left empty and counted.
 - Cloud analysis: each accident is given the night summary of its nearest station; counts
   per station and night, strata of station x year x month x weekday, full moon x (cloud > 7 tenths).
