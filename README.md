@@ -1,5 +1,18 @@
 # Full Moon and Nighttime Traffic Accidents in Japan
 
+> **Notice of errors (14 December 2026).** An audit found that these statements in the Abstract and Conclusions are not supported. A corrected version is in preparation.
+>
+> 1. The cloud-stratified analyses used one value per night, averaged over all of that night's accidents in Japan, not each accident's nearest-station cloud cover.
+> 2. P values and confidence intervals ignore overdispersion, understating uncertainty.
+> 3. The split-half validation is not independent (the threshold was chosen using all years), and accidents at the end of 2024 are undercounted.
+> 4. The B-spline test also bent the cloud cover main effect, so it does not show a nonlinear interaction.
+> 5. The cloud-stratified results were not robust across all sensitivity analyses.
+> 6. The results do not show that the association depends on moonlight, or that cloud cover explains the conflicting prior studies.
+> 7. Prior work did account for cloud cover: reference 3 reported results under cloud-free conditions.
+>
+> The original text follows unchanged.
+
+
 **A Cloud Cover Threshold Effect Revealed by 1.88 Million Police Records**
 
 ## Overview
