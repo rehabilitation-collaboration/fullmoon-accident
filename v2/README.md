@@ -43,11 +43,12 @@ and `paper/build.py` writes the manuscript and its PDF with the numbers from tha
   year x month x weekday, separate marks for public holidays and days before a holiday,
   standard errors clustered by lunar cycle (nights from one new moon to the next; cluster-robust
   sandwich times G/(G-1), t with G-1 degrees of freedom). The cloud analysis uses the same standard errors.
-- Cloud cover from the night summary text (`cloud.py`, values in `config.py`): the base values and
-  weights of the first version. The text is split at 後一時 and 後時々 (weights of 一時 and 時々), then
-  at 後 (then), then at 一時 and 時々; each part takes the value of the first known word in it, so other
-  words beside a known word are ignored, and a part with no known word makes the whole text empty.
-  Notes such as 「、雷を伴う」 are dropped before reading. Empty texts are counted in `results.json`.
+- Cloud cover from the night summary text: `cloud.text_to_cloud`, with the values, separators and
+  weights of the first version in `config.py` (`CLOUD_BASE`, `CLOUD_PRECIP_WORDS`, `CLOUD_SEPARATORS`).
+  Separators are tried in the order 後一時, 後時々, 後, 一時, 時々. Each part takes the value of the
+  first word found in it, checked in the order 快晴, 薄曇, 晴, 曇 and then the words of
+  `CLOUD_PRECIP_WORDS`; a part with none of them makes the whole text empty. Notes after 「、」 are
+  dropped first. Empty texts are counted in `results.json`.
 - Cloud analysis: each accident is given the night summary of its nearest station; counts
   per station and night, strata of station x year x month x weekday, full moon x (cloud > 7 tenths).
 - Sensitivity analyses: without 2020-2021; negative binomial for the main analysis;

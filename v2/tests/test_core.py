@@ -51,6 +51,7 @@ class TestCloudText(unittest.TestCase):
 
     def test_unknown_word_beside_a_known_word_is_ignored_and_alone_is_empty(self):
         self.assertAlmostEqual(cloud.text_to_cloud("晴ほげ"), 5.0)
+        self.assertAlmostEqual(cloud.text_to_cloud("曇晴"), 5.0)  # checked in the order of CLOUD_BASE, not of the text
         self.assertTrue(np.isnan(cloud.text_to_cloud("晴一時ほげ")))
 
     def test_accompanying_note_is_dropped(self):
