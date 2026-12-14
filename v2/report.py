@@ -36,24 +36,25 @@ def table(header: list, rows: list) -> str:
 
 
 def table1(r) -> str:
+    """Nights, accidents and station-nights by full-moon status (STROBE 14a)."""
     d, m, g = r["describe"], r["main"], r["cloud"]["groups"]
+    nights, fm_nights = d["nights"], d["full_moon_nights"]
+    events, fm_events = d["events"], m["full_moon_events"]
+
+    def three(total, fm):
+        return [n(total), n(fm), n(total - fm)]
+
     rows = [
-        ["Study nights (2019-2024)", n(d["nights"])],
-        ["Full-moon nights", n(d["full_moon_nights"])],
-        ["Night-time injury accidents", n(d["events"])],
-        ["Accidents per night, full-moon nights (mean)", f"{d['mean_per_night_full_moon']:.1f}"],
-        ["Accidents per night, other nights (mean)", f"{d['mean_per_night_other']:.1f}"],
-        ["Accidents on full-moon nights", n(m["full_moon_events"])],
-        ["Accidents on other nights", n(d["events"] - m["full_moon_events"])],
-        ["Weather stations", n(d["stations"])],
-        ["Station-nights analysed, cloud <=7 tenths", n(g["clear_le7"]["rows"])],
-        ["Station-nights analysed, cloud >7 tenths", n(g["cloudy_gt7"]["rows"])],
-        ["Accidents in station-nights with cloud <=7 tenths", n(g["clear_le7"]["events"])],
-        ["Accidents in station-nights with cloud >7 tenths", n(g["cloudy_gt7"]["events"])],
-        ["Distance from accident to its station, median (km)", f"{d['distance_km_median']:.1f}"],
-        [f"Accidents within {C.NEAR_KM:.0f} km of their station (%)", f"{100 * d['share_within_near_km']:.1f}"],
+        ["Nights"] + three(nights, fm_nights),
+        ["Night-time injury accidents"] + three(events, fm_events),
+        ["Accidents per night, mean", f"{events / nights:.1f}", f"{d['mean_per_night_full_moon']:.1f}",
+         f"{d['mean_per_night_other']:.1f}"],
     ]
-    return table(["Item", "Value"], rows)
+    for key, label in (("clear_le7", "cloud <=7 tenths"), ("cloudy_gt7", "cloud >7 tenths")):
+        x = g[key]
+        rows.append([f"Station-nights analysed, {label}"] + three(x["rows"], x["full_moon_rows"]))
+        rows.append([f"Accidents in station-nights, {label}"] + three(x["events"], x["full_moon_events"]))
+    return table(["", "All nights", "Full-moon nights", "Other nights"], rows)
 
 
 def table2(r) -> str:
