@@ -12,7 +12,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-A-fullmoon-01 | Fixed in the analysis | The full moon is defined only by the lit fraction at 21:00 JST; the lunar phase windows of models M1 to M3 are dropped. |
 | sweep-A-fullmoon-03 | Fixed in the analysis | Each accident is linked to the night summary of its nearest station, and the cloud model counts accidents per station and night. |
 | sweep-A-fullmoon-05 | Fixed in the analysis | Distances are measured to the 48 stations that give the cloud cover. |
-| sweep-C-fullmoon-01 | Fixed in the analysis | Standard errors are scaled by the Pearson dispersion. |
+| sweep-C-fullmoon-01 | Fixed in the analysis | Standard errors are clustered by lunar cycle, which also covers overdispersion. |
 | sweep-C-fullmoon-02 | Fixed in the analysis | The dispersion of the negative binomial model is estimated from the data. |
 | dot-fullmoon-01 | Fixed in the analysis | Nights run from 09:00 to 09:00 JST, and all dates are JST dates. |
 | dot-fullmoon-02 | Fixed in the analysis | Cloud cover is taken per station and night instead of a national daily mean of the accidents. |
