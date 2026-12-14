@@ -24,7 +24,7 @@ Keywords: full moon; road traffic accidents; cloud cover; case-crossover; Japan
 
 ## Introduction
 
-The idea that the full moon changes human behaviour is old, and a meta-analysis found little support for it [1]. Studies of road traffic injuries point in different directions. Redelmeier and Shafir reported more motorcycle deaths on full-moon nights than on control nights one week earlier and later [2]. A nationwide time-stratified case-crossover study in Japan reported slightly more ambulance transports for traffic accidents on full-moon days [3]. In the United States, Tyndall counted pedestrian deaths per night and found about 5% fewer on the brightest moonlit nights than on nights without moonlight [4]. In that study, the reduction appeared on cloud-free nights only [4].
+The idea that the full moon changes human behaviour is old, and a meta-analysis found little support for it [1]. For road traffic, moonlight raises light levels outdoors at night, which could make road users easier to see [4]. Studies of road traffic injuries point in different directions. Redelmeier and Shafir reported more motorcycle deaths on full-moon nights than on control nights one week earlier and later [2]. A nationwide time-stratified case-crossover study in Japan reported slightly more ambulance transports for traffic accidents on full-moon days [3]. In the United States, Tyndall counted pedestrian deaths per night and found about 5% fewer on the brightest moonlit nights than on nights without moonlight [4]. In that study, the reduction appeared on cloud-free nights only [4].
 
 The first version of this study used police records from Japan [5]. It reported no overall association, a 6.1% increase on full-moon nights with cloud cover of 7 tenths or less, and an 8.0% decrease above 7 tenths. It suggested that cloud cover could explain why earlier studies disagree. An audit later found errors in how cloud cover was measured, how uncertainty was estimated and how the data were read. The cut-off of 7 tenths had also been chosen after looking at the data. These errors are summarised in the notice above.
 
@@ -38,7 +38,7 @@ We used a time-stratified case-crossover design, analysed with conditional Poiss
 
 ### Nights, full moon and holidays
 
-A night ran from 09:00 to 09:00 Japan Standard Time, which gave 2,192 nights from 1 January 2019 to 31 December 2024. We counted accidents coded by the police as night proper. The hour after sunset and the hour before sunrise have their own codes and were not counted. We know of no study that has checked how accurately this code is recorded. A night was a full-moon night when at least 98% of the lunar disc, seen from the centre of the Earth, was lit at 21:00 on its first date. The police holiday code was used to mark public holidays and days before a public holiday. On 9 dates the records of a single date carried different codes, and we used the code that most of them carried.
+A night ran from 09:00 to 09:00 Japan Standard Time, which gave 2,192 nights from 1 January 2019 to 31 December 2024. We counted accidents coded by the police as night proper. The hour after sunset and the hour before sunrise have their own codes and were not counted. We know of no study that has checked how accurately this code is recorded. A night was a full-moon night when at least 98% of the lunar disc, seen from the centre of the Earth, was lit at 21:00 on its first date, as in the first version. The police holiday code was used to mark public holidays and days before a public holiday. On 9 dates the records of a single date carried different codes, and we used the code that most of them carried.
 
 ### Cloud cover
 
@@ -67,6 +67,8 @@ Without 2020 and 2021, the rate ratio for all nights was 0.987 (0.956 to 1.019).
 Night-time injury accidents in Japan were not more or less frequent on full-moon nights, and the same held under clear skies. Under heavy cloud, full-moon nights had slightly fewer accidents, but the difference from clear skies weakened when the pandemic years were left out.
 
 The overall result differs from the increases reported for motorcycle deaths [2] and for ambulance transports in Japan [3]. Those studies counted other outcomes. The motorcycle study counted deaths, and the Japanese study counted transports at all hours rather than police-reported accidents at night. Tyndall found fewer pedestrian deaths on bright cloud-free nights [4], whereas we saw no decrease or increase under clear skies. Our outcome included all injury accidents rather than pedestrian deaths, and our cloud cover was inferred from text. These differences in outcome and measurement prevent a direct comparison, and our data cannot say which result is right.
+
+The study used all injury accidents that the police coded as night proper in Japan over six years. It linked each accident to the cloud cover of its nearest station, and the analysis and its code were fixed before any result was computed.
 
 This study has five main limitations. First, cloud cover was inferred from a written summary at the nearest station, not measured at the place of the accident. Such errors would pull the two cloud estimates towards each other, but restricting to accidents within 30 km changed little. Second, the cut-off of 7 tenths was chosen after seeing earlier results. The P value for the difference by cloud cover is therefore likely too small, by an amount we cannot estimate. Third, traffic volume and time spent outdoors were not measured. The rate ratios compare counts of accidents, not risk per distance travelled, and any change in travel on full-moon nights would be part of them. Fourth, the data were collected by the police for other purposes. The day-night and holiday codes are recorded by officers, and errors in them would pull estimates towards 1 if unrelated to the moon. Fifth, we used whole nights and did not check whether the moon was above the horizon at the time of each accident. Accidents before moonrise or after moonset were counted as full-moon accidents, which would also pull estimates towards 1.
 
@@ -109,7 +111,7 @@ These data give no support to a full-moon effect on night-time road injuries in 
 
 ## Tables and figures
 
-**Table 1.** Nights, accidents and station-nights in the analysis.
+**Table 1.** Nights, accidents and station-nights by full-moon status. Station-nights are those that informed the cloud model.
 
 [[Table 1: ../results/table1.md]]
 
