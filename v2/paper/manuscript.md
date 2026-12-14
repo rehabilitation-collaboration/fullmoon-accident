@@ -56,9 +56,9 @@ Three sensitivity analyses were fixed before any result was computed. The first 
 
 The seven files held 2,182,298 records, and 1,893,586 of them fell on the study nights. Of these, 52,697 came from the file of the following year. In all, 320,307 accidents were coded as night proper (Table 1). Of them, 320,284 had coordinates within Japan, and 320,109 were linked to a station and night with a cloud value. The median distance from an accident to its station was 15.9 km, and 75.5% of accidents were within 30 km.
 
-There were 190 full-moon nights. On average, 146.6 accidents occurred on a full-moon night and 146.1 on other nights. The rate ratio for full-moon nights was 0.987 (95% CI 0.961 to 1.013; P = 0.320; Table 2). The counts varied 3.9 times more than a Poisson model assumes, and the standard errors were scaled accordingly.
+There were 190 full-moon nights. The rate ratio for full-moon nights was 0.987 (95% CI 0.961 to 1.013; P = 0.320; Table 2). The counts varied 3.9 times more than a Poisson model assumes, and the standard errors were scaled accordingly.
 
-The cloud model used 96,906 station-nights in 22,285 informative strata, and 8,167 station-nights without information were dropped. Cloud cover was above 7 tenths on 60,067 of the station-nights. Under cloud cover of 7 tenths or less, the rate ratio for full-moon nights was 1.011 (0.990 to 1.033; P = 0.309). Above 7 tenths it was 0.971 (0.952 to 0.990; P = 0.003). The ratio of the two was 0.960 (0.932 to 0.989; P = 0.007; Figure 1).
+The cloud model used 96,906 station-nights in 22,285 informative strata, and 8,167 station-nights without information were dropped. Under cloud cover of 7 tenths or less, the rate ratio for full-moon nights was 1.011 (0.990 to 1.033; P = 0.309). Above 7 tenths it was 0.971 (0.952 to 0.990; P = 0.003). The ratio of the two was 0.960 (0.932 to 0.989; P = 0.007; Figure 1).
 
 Without 2020 and 2021, the rate ratio for all nights was 0.987 (0.956 to 1.019). In those years, the ratio between the two levels of cloud cover was 0.972 (P = 0.127). The negative binomial model gave 0.988 (0.965 to 1.012). Within 30 km of a station, the rate ratios were 1.013 and 0.979, and their ratio was 0.966 (P = 0.046). All sensitivity estimates are in the repository.
 
@@ -72,7 +72,7 @@ This study has five main limitations. First, cloud cover was inferred from a wri
 
 We fitted two models and three sensitivity analyses, and we interpret single P values near 0.05 with caution. The difference by cloud cover is small and depends on a cut-off taken from earlier results, so it needs testing in other data. The findings apply to police-reported injury accidents at night in Japan.
 
-In Japan from 2019 to 2024, night-time injury road traffic accidents were not more or less frequent on full-moon nights. The small difference by cloud cover was not stable, and the clear-sky increase reported in the first version was not seen.
+These data give no support to a full-moon effect on night-time road injuries in Japan. The cloud-dependent pattern reported in the first version is not supported.
 
 ## Declarations
 
