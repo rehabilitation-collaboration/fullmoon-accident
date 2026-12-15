@@ -13,7 +13,8 @@ analysis. The scripts in `src/` are the original ones and are kept unchanged for
   https://www.npa.go.jp/publications/statistics/koutsuu/opendata/2025/honhyo_2025.csv
   (linked from that year's opendata page; downloaded on 2026-12-14). Save it as
   `data/raw/npa/2025/honhyo_2025.csv`.
-- JMA daily weather summaries for the night (18:00-06:00) at 48 stations
+- JMA daily weather summaries for the night (18:00-06:00) at 48 stations, from the daily data pages
+  https://www.data.jma.go.jp/obd/stats/etrn/view/daily_s1.php
   (`data/raw/jma/cloud_<station>.parquet`, made by `src/06_scrape_jma_cloud.py`).
 - Station coordinates: `stations.tsv` (copied from `src/07_integrate_cloud.py`).
 
@@ -51,5 +52,9 @@ and `paper/build.py` writes the manuscript and its PDF with the numbers from tha
   dropped first. Empty texts are counted in `results.json`.
 - Cloud analysis: each accident is given the night summary of its nearest station; counts
   per station and night, strata of station x year x month x weekday, full moon x (cloud > 7 tenths).
+- Police weather at the scene (天候 1 = clear, other codes = other): two rows per night, strata of
+  weather group x year x month x weekday, full moon x other; same clustered standard errors.
+- Also written to `results.json`: the cloud-model estimates with the planned standard errors (Pearson
+  dispersion) and the cloud ratio with standard errors clustered by night.
 - Sensitivity analyses: without 2020-2021; negative binomial for the main analysis;
   accidents within 30 km of their station for the cloud analysis.

@@ -7,7 +7,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-B-fullmoon-01 | Fixed in the analysis | Only accidents coded as night proper are counted; the dawn code is no longer counted as night. |
 | sweep-B-fullmoon-02 | Fixed in the analysis | The 2025 file is read and accidents are taken by their date, so late reports for 2024 are included. |
 | sweep-B-fullmoon-03 | Fixed in the analysis | Public holidays and days before a public holiday are separate indicators. |
-| sweep-B-fullmoon-04 | Fixed in the analysis | Weather summaries are split at then before briefly and at times, following the JMA terms, and texts with an unknown word are left missing. |
+| sweep-B-fullmoon-04 | Fixed in the analysis | Weather summaries are split at then before briefly and at times, following the JMA terms; the reading rule is given in the text and in v2/README.md. |
 | sweep-B-fullmoon-05 | Fixed in the analysis | The police weather and weekday codes are not used; weekdays come from the dates. |
 | sweep-A-fullmoon-01 | Fixed in the analysis | The full moon is defined only by the lit fraction at 21:00 JST; the lunar phase windows of models M1 to M3 are dropped. |
 | sweep-A-fullmoon-03 | Fixed in the analysis | Each accident is linked to the night summary of its nearest station, and the cloud model counts accidents per station and night. |
@@ -33,9 +33,9 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-E-fullmoon-02 | Claim removed | The title and text no longer cite all records; they give the number of night accidents analysed. |
 | sweep-F-fullmoon-04 | Claim removed | The dose-response analysis is removed. |
 | sweep-I-fullmoon-01 | Claim removed | The physical justification of the cut-off and the citation for it are removed. |
-| sweep-I-fullmoon-03 | Claim removed | The statements on the outcome and mechanism of Tyndall are removed; the study is described as counting pedestrian deaths per night. |
+| sweep-I-fullmoon-03 | Corrected in the text | Tyndall is described as the study reports: pedestrian deaths per night, about 5% fewer on the brightest nights and 17% fewer under cloud-free conditions. |
 | sweep-I-fullmoon-05 | Claim removed | The comparison with Cerri et al. is removed. |
-| sweep-H-fullmoon-01 | Claim removed | The three hypotheses presented as planned are removed; the questions of this version were fixed before any result. |
+| sweep-H-fullmoon-01 | Claim removed | The three hypotheses presented as planned are removed; Methods states what was planned before the results and what was changed after them. |
 | sweep-F-fullmoon-01 | Corrected in the text | The text says that only injury accidents are counted and accidents with property damage only are not included. |
 | sweep-F-fullmoon-02 | Claim removed | The analyses and counts by age are removed. |
 | sweep-F-fullmoon-03 | Claim removed | The counts by accident type are removed. |
@@ -44,12 +44,12 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-I-fullmoon-06 | Claim removed | The statement on urban-rural stratification is removed. |
 | sweep-I-fullmoon-07 | Corrected in the text | The ethics statement cites Chapter 1, Part 3, item 1.C(i) of the Guidelines as amended in 2026, with its grounds. |
 | sweep-I-fullmoon-08 | Corrected in the text | Statements about Onozuka et al. that need its full text are removed. |
-| sweep-G-fullmoon-02 | Corrected in the text | The text and README cite the JMA daily data page whose weather summaries are read. |
+| sweep-G-fullmoon-02 | Corrected in the text | The text and v2/README.md cite the JMA daily data page whose weather summaries are read. |
 | sweep-G-fullmoon-04 | Corrected in the text | The text gives the versions that ran the analysis, and v2 pins all package versions in its requirements file. |
 | sweep-H-fullmoon-02 | Corrected in the text | The declaration says that analyses in the first version were added after reviews by GPT and Claude. |
 | sweep-A-fullmoon-07 | Corrected in the text | The text says that the moon is computed from the centre of the Earth, and the nested models are removed. |
-| sweep-A-fullmoon-04 | Claim removed | The planned subgroup analyses, including the one by police weather, are removed. |
+| sweep-A-fullmoon-04 | Fixed in the analysis | The analysis by police weather at the scene, planned in the first version but not run, is now run and reported in Table 3. |
 | sweep-D-fullmoon-05 | Corrected in the text | Figure 1 is in the PDF and is made by the v2 scripts. |
-| kurokon-2026-12-10-03 | Fixed in the repository | The paper in the repository is the same file as the posted PDF. |
+| kurokon-2026-12-10-03 | Fixed in the repository | The paper in v2/paper is the same file as the posted PDF, and the repository README points to it. |
 | sweep-G-fullmoon-01 | Fixed in the repository | v2 lists every package it uses, with its version, in v2/requirements.txt. |
 | sweep-G-fullmoon-03 | Fixed in the repository | Every number in this version is made by the v2 scripts in the repository; M4 and the police-based cloud cover are removed. |
