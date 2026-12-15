@@ -53,7 +53,7 @@ and `paper/build.py` writes the manuscript and its PDF with the numbers from tha
 - Cloud analysis: each accident is given the night summary of its nearest station; counts
   per station and night, strata of station x year x month x weekday, full moon x (cloud > 7 tenths).
 - Police weather at the scene (天候 1 = fine 晴, other codes = other): two rows per night, strata of
-  weather group x year x month x weekday, full moon x other; same clustered standard errors.
+  weather group x year x month x weekday, full moon x other and the two holiday marks; same clustered standard errors.
 - Also written to `results.json` and Table 2, for every conditional Poisson estimate: P with
   standard errors scaled by the Pearson dispersion (model covariance times the dispersion, normal
   distribution; the planned ones for the main and cloud models, `planned_se` in the file) and,
