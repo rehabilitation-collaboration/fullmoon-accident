@@ -63,6 +63,11 @@ def conditional_poisson(d: pd.DataFrame, cols: list[str], cluster: str | None = 
     return out
 
 
+def planned(fit: dict) -> dict:
+    """The fit with the covariance of the plan (model covariance scaled by the Pearson dispersion, normal P)."""
+    return {**{k: v for k, v in fit.items() if k != "df_t"}, "V": fit["V_model"] * fit["phi"]}
+
+
 def contrast(fit: dict, weights: dict) -> dict:
     """Rate ratio, 95% interval and P for a linear combination of coefficients (overdispersion-scaled)."""
     c = np.array([weights.get(name, 0.0) for name in fit["cols"]])

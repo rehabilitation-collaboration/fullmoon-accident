@@ -74,10 +74,38 @@ def fit_cloud(t: pd.DataFrame) -> dict:
         groups[name] = {"rows": len(g), "events": int(g["count"].sum()),
                         "full_moon_rows": int(g["full_moon"].sum()),
                         "full_moon_events": int(g.loc[g["full_moon"] == 1, "count"].sum())}
+    fp = stats.planned(f)
     return {"clear_le7": stats.contrast(f, {"full_moon": 1}),
             "cloudy_gt7": stats.contrast(f, {"full_moon": 1, "full_moon_x_cloudy": 1}),
             "ratio_cloudy_to_clear": stats.contrast(f, {"full_moon_x_cloudy": 1}),
+            "planned_se": {"clear_le7": stats.contrast(fp, {"full_moon": 1}),
+                           "cloudy_gt7": stats.contrast(fp, {"full_moon": 1, "full_moon_x_cloudy": 1}),
+                           "ratio_cloudy_to_clear": stats.contrast(fp, {"full_moon_x_cloudy": 1})},
             "groups": groups, **fit_facts(f, d), "dropped": dropped(t, d)}
+
+
+def police_weather_counts(nights: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
+    """Two rows per night: accidents with police weather clear, and all other accidents (strata by weather group)."""
+    clear = pd.to_numeric(acc["weather"], errors="coerce").eq(C.POLICE_CLEAR_CODE)
+    rows = []
+    for other, part in ((0, acc[clear]), (1, acc[~clear])):
+        t = nights.copy()
+        t["count"] = t["night"].map(part.groupby("night").size()).fillna(0).astype(int)
+        t["other"] = other
+        t["full_moon_x_other"] = t["full_moon"] * other
+        t["stratum"] = t["stratum"].astype(str) + f"-{other}"
+        rows.append(t)
+    return pd.concat(rows, ignore_index=True)
+
+
+def fit_police_weather(t: pd.DataFrame) -> dict:
+    d = stats.informative(t)
+    f = stats.conditional_poisson(d, ["full_moon", "full_moon_x_other", "holiday", "pre_holiday"], cluster="lunation")
+    return {"clear": stats.contrast(f, {"full_moon": 1}),
+            "other": stats.contrast(f, {"full_moon": 1, "full_moon_x_other": 1}),
+            "ratio_other_to_clear": stats.contrast(f, {"full_moon_x_other": 1}),
+            "events_clear": int(d.loc[d["other"] == 0, "count"].sum()),
+            "events_other": int(d.loc[d["other"] == 1, "count"].sum()), "clusters": f["n_clusters"]}
 
 
 def describe(nat: pd.DataFrame, st: pd.DataFrame, acc_st: pd.DataFrame) -> dict:
@@ -131,6 +159,7 @@ def main(raw: Path) -> dict:
         "describe": describe(nat, st, with_cloud),
         "main": fit_main(nat),
         "cloud": fit_cloud(st),
+        "police_weather": fit_police_weather(police_weather_counts(nights, acc)),
         "sensitivity": {
             "main_without_covid_years": fit_main(nat[no_covid]),
             "cloud_without_covid_years": fit_cloud(st[~st["year"].isin(C.COVID_YEARS)]),

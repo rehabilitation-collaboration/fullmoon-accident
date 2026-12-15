@@ -76,6 +76,7 @@ def table3(r) -> str:
     s = r["sensitivity"]
     cv, near, nb = s["cloud_without_covid_years"], s["cloud_within_near_km"], s["main_negative_binomial"]
     mc = s["main_without_covid_years"]["full_moon"]
+    pw = r["police_weather"]
     covid = "-".join(str(y) for y in C.COVID_YEARS)
     km = f"{C.NEAR_KM:.0f}"
     rows = [
@@ -88,8 +89,12 @@ def table3(r) -> str:
         [f"Within {km} km of the station", "Cloud >7", rr(near["cloudy_gt7"]), p(near["cloudy_gt7"]["p"])],
         [f"Within {km} km of the station", "Ratio >7 vs <=7", rr(near["ratio_cloudy_to_clear"]),
          p(near["ratio_cloudy_to_clear"]["p"])],
+        ["Police weather at the scene", "Clear", rr(pw["clear"]), p(pw["clear"]["p"])],
+        ["Police weather at the scene", "Other", rr(pw["other"]), p(pw["other"]["p"])],
+        ["Police weather at the scene", "Ratio other vs clear", rr(pw["ratio_other_to_clear"]),
+         p(pw["ratio_other_to_clear"]["p"])],
     ]
-    return table(["Sensitivity analysis", "Estimate", "Rate ratio (95% CI)", "P"], rows)
+    return table(["Analysis", "Estimate", "Rate ratio (95% CI)", "P"], rows)
 
 
 def figure1(r, path: Path) -> None:

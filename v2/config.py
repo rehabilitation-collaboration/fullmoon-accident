@@ -40,7 +40,11 @@ COLS = {
     "holiday": "祝日(発生年月日)",
     "lat": "地点　緯度（北緯）",
     "lon": "地点　経度（東経）",
+    "weather": "天候",
 }
+# Police weather at the scene (天候): 1 = clear (晴, cloud about 80% or less); every other code is "other".
+# Added after the first results, on review (the first version planned this analysis but did not run it).
+POLICE_CLEAR_CODE = 1
 JAPAN_LAT = (24.0, 46.0)
 JAPAN_LON = (122.0, 146.0)
 

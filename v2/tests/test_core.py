@@ -120,6 +120,18 @@ class TestConditionalPoisson(unittest.TestCase):
         self.assertAlmostEqual(c["rr"], np.exp(fit["b"].sum()), places=12)
 
 
+class TestPoliceWeather(unittest.TestCase):
+    def test_counts_split_into_clear_and_other_add_up_per_night(self):
+        import run
+        nights = pd.DataFrame({"night": pd.to_datetime(["2020-01-01", "2020-01-02"]), "full_moon": [1, 0],
+                               "stratum": [1, 1], "holiday": [0, 0], "pre_holiday": [0, 0], "lunation": ["a", "a"]})
+        acc = pd.DataFrame({"night": pd.to_datetime(["2020-01-01"] * 3 + ["2020-01-02"]), "weather": ["1", "2", "3", "1"]})
+        t = run.police_weather_counts(nights, acc)
+        self.assertEqual(t.groupby("night")["count"].sum().tolist(), [3, 1])
+        self.assertEqual(t.loc[(t.other == 0), "count"].tolist(), [1, 1])
+        self.assertEqual(t.loc[t.other == 1, "full_moon_x_other"].tolist(), [1, 0])
+
+
 class TestNegativeBinomial(unittest.TestCase):
     def test_alpha_of_simulated_overdispersed_counts_is_recovered(self):
         rng = np.random.default_rng(7)
