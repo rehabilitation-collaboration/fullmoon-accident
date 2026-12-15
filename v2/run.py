@@ -49,7 +49,9 @@ def national_counts(nights: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
 def fit_main(t: pd.DataFrame) -> dict:
     d = stats.informative(t)
     f = stats.conditional_poisson(d, MAIN_COLS, cluster="lunation")
-    return {"full_moon": stats.contrast(f, {"full_moon": 1}), **fit_facts(f, d), "dropped": dropped(t, d)}
+    return {"full_moon": stats.contrast(f, {"full_moon": 1}),
+            "planned_se": {"full_moon": stats.contrast(stats.planned(f), {"full_moon": 1})},
+            **fit_facts(f, d), "dropped": dropped(t, d)}
 
 
 def station_counts(nights: pd.DataFrame, acc: pd.DataFrame, sn: pd.DataFrame) -> pd.DataFrame:
@@ -79,7 +81,9 @@ def fit_cloud(t: pd.DataFrame) -> dict:
     return {"clear_le7": stats.contrast(f, {"full_moon": 1}),
             "cloudy_gt7": stats.contrast(f, {"full_moon": 1, "full_moon_x_cloudy": 1}),
             "ratio_cloudy_to_clear": stats.contrast(f, {"full_moon_x_cloudy": 1}),
-            "night_clustered_se": {"ratio_cloudy_to_clear": stats.contrast(fn, {"full_moon_x_cloudy": 1})},
+            "night_clustered_se": {"clear_le7": stats.contrast(fn, {"full_moon": 1}),
+                                   "cloudy_gt7": stats.contrast(fn, {"full_moon": 1, "full_moon_x_cloudy": 1}),
+                                   "ratio_cloudy_to_clear": stats.contrast(fn, {"full_moon_x_cloudy": 1})},
             "planned_se": {"clear_le7": stats.contrast(fp, {"full_moon": 1}),
                            "cloudy_gt7": stats.contrast(fp, {"full_moon": 1, "full_moon_x_cloudy": 1}),
                            "ratio_cloudy_to_clear": stats.contrast(fp, {"full_moon_x_cloudy": 1})},
@@ -102,10 +106,15 @@ def police_weather_counts(nights: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFra
 
 def fit_police_weather(t: pd.DataFrame) -> dict:
     d = stats.informative(t)
-    f = stats.conditional_poisson(d, ["full_moon", "full_moon_x_other", "holiday", "pre_holiday"], cluster="lunation")
-    return {"clear": stats.contrast(f, {"full_moon": 1}),
-            "other": stats.contrast(f, {"full_moon": 1, "full_moon_x_other": 1}),
-            "ratio_other_to_clear": stats.contrast(f, {"full_moon_x_other": 1}),
+    cols = ["full_moon", "full_moon_x_other", "holiday", "pre_holiday"]
+    f = stats.conditional_poisson(d, cols, cluster="lunation")
+    fn = stats.conditional_poisson(d, cols, cluster="night")
+
+    def three(fit):
+        return {"clear": stats.contrast(fit, {"full_moon": 1}),
+                "other": stats.contrast(fit, {"full_moon": 1, "full_moon_x_other": 1}),
+                "ratio_other_to_clear": stats.contrast(fit, {"full_moon_x_other": 1})}
+    return {**three(f), "night_clustered_se": three(fn), "planned_se": three(stats.planned(f)), "phi": f["phi"],
             "events_clear": int(d.loc[d["other"] == 0, "count"].sum()),
             "events_other": int(d.loc[d["other"] == 1, "count"].sum()), "clusters": f["n_clusters"]}
 
