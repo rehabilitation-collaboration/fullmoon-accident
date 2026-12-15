@@ -75,9 +75,11 @@ def fit_cloud(t: pd.DataFrame) -> dict:
                         "full_moon_rows": int(g["full_moon"].sum()),
                         "full_moon_events": int(g.loc[g["full_moon"] == 1, "count"].sum())}
     fp = stats.planned(f)
+    fn = stats.conditional_poisson(d, CLOUD_COLS, cluster="night")
     return {"clear_le7": stats.contrast(f, {"full_moon": 1}),
             "cloudy_gt7": stats.contrast(f, {"full_moon": 1, "full_moon_x_cloudy": 1}),
             "ratio_cloudy_to_clear": stats.contrast(f, {"full_moon_x_cloudy": 1}),
+            "night_clustered_se": {"ratio_cloudy_to_clear": stats.contrast(fn, {"full_moon_x_cloudy": 1})},
             "planned_se": {"clear_le7": stats.contrast(fp, {"full_moon": 1}),
                            "cloudy_gt7": stats.contrast(fp, {"full_moon": 1, "full_moon_x_cloudy": 1}),
                            "ratio_cloudy_to_clear": stats.contrast(fp, {"full_moon_x_cloudy": 1})},
