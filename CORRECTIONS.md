@@ -48,7 +48,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-G-fullmoon-04 | Corrected in the text | The text gives the versions that ran the analysis, and v2 pins all package versions in its requirements file. |
 | sweep-H-fullmoon-02 | Corrected in the text | The declaration says that analyses in the first version were added after reviews by GPT and Claude. |
 | sweep-A-fullmoon-07 | Corrected in the text | The text says that the moon is computed from the centre of the Earth, and the nested models are removed. |
-| sweep-A-fullmoon-04 | Fixed in the analysis | The first version described a subgroup analysis by police weather as planned, although its analysis plan did not include it, and did not run it; it is now run and reported in Table 3. |
+| sweep-A-fullmoon-04 | Fixed in the analysis | The first version described a subgroup analysis by police weather as planned, although its analysis plan did not include it, and did not run it; it is now run and reported in Table 2. |
 | sweep-D-fullmoon-05 | Corrected in the text | Figure 1 is in the PDF and is made by the v2 scripts. |
 | kurokon-2026-12-10-03 | Fixed in the repository | The paper in v2/paper is the same file as the posted PDF, and the repository README points to it. |
 | sweep-G-fullmoon-01 | Fixed in the repository | v2 lists every package it uses, with its version, in v2/requirements.txt. |
