@@ -1,4 +1,4 @@
-| Analysis | Estimate | Rate ratio (95% CI) | P, by cycle | P, planned | P, by night |
+| Analysis | Estimate | Rate ratio (95% CI) | P, by cycle | P, Pearson | P, by night |
 |---|---|---|---|---|---|
 | Main | All nights | 0.987 (0.956-1.018) | 0.396 | 0.320 | n/a |
 | Cloud | Cloud <=7 tenths | 1.011 (0.977-1.047) | 0.524 | 0.309 | 0.449 |

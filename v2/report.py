@@ -79,7 +79,7 @@ def table2(r) -> str:
             night = fit.get("night_clustered_se")
             rows.append([analysis, label, rr(fit[key]), p(fit[key]["p"]), p(fit["planned_se"][key]["p"]),
                          p(night[key]["p"]) if night else "n/a"])
-    return table(["Analysis", "Estimate", "Rate ratio (95% CI)", "P, by cycle", "P, planned", "P, by night"], rows)
+    return table(["Analysis", "Estimate", "Rate ratio (95% CI)", "P, by cycle", "P, Pearson", "P, by night"], rows)
 
 
 def figure1(r, path: Path) -> None:
