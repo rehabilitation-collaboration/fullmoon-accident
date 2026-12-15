@@ -8,6 +8,6 @@
 | Within 30 km of the station | Cloud <=7 | 1.013 (0.975-1.052) | 0.513 |
 | Within 30 km of the station | Cloud >7 | 0.979 (0.939-1.020) | 0.305 |
 | Within 30 km of the station | Ratio >7 vs <=7 | 0.966 (0.921-1.014) | 0.163 |
-| Police weather at the scene | Clear | 1.047 (0.965-1.135) | 0.265 |
+| Police weather at the scene | Fine | 1.047 (0.965-1.135) | 0.265 |
 | Police weather at the scene | Other | 0.884 (0.750-1.043) | 0.141 |
-| Police weather at the scene | Ratio other vs clear | 0.845 (0.667-1.071) | 0.160 |
+| Police weather at the scene | Ratio other vs fine | 0.845 (0.667-1.071) | 0.160 |

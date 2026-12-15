@@ -89,9 +89,9 @@ def table3(r) -> str:
         [f"Within {km} km of the station", "Cloud >7", rr(near["cloudy_gt7"]), p(near["cloudy_gt7"]["p"])],
         [f"Within {km} km of the station", "Ratio >7 vs <=7", rr(near["ratio_cloudy_to_clear"]),
          p(near["ratio_cloudy_to_clear"]["p"])],
-        ["Police weather at the scene", "Clear", rr(pw["clear"]), p(pw["clear"]["p"])],
+        ["Police weather at the scene", "Fine", rr(pw["clear"]), p(pw["clear"]["p"])],
         ["Police weather at the scene", "Other", rr(pw["other"]), p(pw["other"]["p"])],
-        ["Police weather at the scene", "Ratio other vs clear", rr(pw["ratio_other_to_clear"]),
+        ["Police weather at the scene", "Ratio other vs fine", rr(pw["ratio_other_to_clear"]),
          p(pw["ratio_other_to_clear"]["p"])],
     ]
     return table(["Analysis", "Estimate", "Rate ratio (95% CI)", "P"], rows)

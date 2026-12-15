@@ -8,7 +8,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-B-fullmoon-02 | Fixed in the analysis | The 2025 file is read and accidents are taken by their date, so late reports for 2024 are included. |
 | sweep-B-fullmoon-03 | Fixed in the analysis | Public holidays and days before a public holiday are separate indicators. |
 | sweep-B-fullmoon-04 | Fixed in the analysis | Weather summaries are split at then before briefly and at times, following the JMA terms; the reading rule is given in the text and in v2/README.md. |
-| sweep-B-fullmoon-05 | Fixed in the analysis | Only police weather code 1 (clear, as in the NPA code sheet) is used, in the police-weather model; weekday codes are not used and weekdays come from the dates. |
+| sweep-B-fullmoon-05 | Fixed in the analysis | Only police weather code 1 (fine, as in the NPA code sheet) is used, in the police-weather model; weekday codes are not used and weekdays come from the dates. |
 | sweep-A-fullmoon-01 | Fixed in the analysis | The full moon is defined only by the lit fraction at 21:00 JST; the lunar phase windows of models M1 to M3 are dropped. |
 | sweep-A-fullmoon-03 | Fixed in the analysis | Each accident is linked to the night summary of its nearest station, and the cloud model counts accidents per station and night. |
 | sweep-A-fullmoon-05 | Fixed in the analysis | Distances are measured to the 48 stations that give the cloud cover. |

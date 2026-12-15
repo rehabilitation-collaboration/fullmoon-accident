@@ -52,7 +52,7 @@ and `paper/build.py` writes the manuscript and its PDF with the numbers from tha
   dropped first. Empty texts are counted in `results.json`.
 - Cloud analysis: each accident is given the night summary of its nearest station; counts
   per station and night, strata of station x year x month x weekday, full moon x (cloud > 7 tenths).
-- Police weather at the scene (天候 1 = clear, other codes = other): two rows per night, strata of
+- Police weather at the scene (天候 1 = fine 晴, other codes = other): two rows per night, strata of
   weather group x year x month x weekday, full moon x other; same clustered standard errors.
 - Also written to `results.json`: the cloud-model estimates with the planned standard errors (Pearson
   dispersion) and the cloud ratio with standard errors clustered by night.

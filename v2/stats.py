@@ -1,10 +1,8 @@
-"""Conditional Poisson regression (time-stratified case-crossover) with an overdispersion-scaled
-standard error, and a negative binomial check.
-
-The conditional Poisson likelihood is written out here rather than taken from
-statsmodels' ConditionalPoisson, which silently drops strata whose counts are all equal.
-Those strata do carry information in a Poisson model, so dropping them changes the estimate.
-"""
+"""Conditional Poisson regression (time-stratified case-crossover) with standard errors clustered by lunar cycle
+(cluster-robust sandwich, G/(G-1), t on G-1 degrees of freedom); the planned Pearson-scaled covariance is kept for
+reporting (planned()). The conditional likelihood is written out instead of using statsmodels' ConditionalPoisson,
+which silently drops strata whose counts are all equal; those strata carry information in a Poisson model.
+Also a negative binomial check with alpha estimated by profile likelihood."""
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize_scalar
@@ -69,7 +67,8 @@ def planned(fit: dict) -> dict:
 
 
 def contrast(fit: dict, weights: dict) -> dict:
-    """Rate ratio, 95% interval and P for a linear combination of coefficients (overdispersion-scaled)."""
+    """Rate ratio, 95% interval and P for a linear combination of coefficients, from fit["V"] (t on df_t degrees
+    of freedom when the fit is clustered, else normal)."""
     c = np.array([weights.get(name, 0.0) for name in fit["cols"]])
     est = float(c @ fit["b"])
     se = float(np.sqrt(c @ fit["V"] @ c))

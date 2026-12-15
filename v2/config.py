@@ -42,7 +42,7 @@ COLS = {
     "lon": "地点　経度（東経）",
     "weather": "天候",
 }
-# Police weather at the scene (天候): 1 = clear (晴, cloud about 80% or less); every other code is "other".
+# Police weather at the scene (天候): 1 = fine (晴, cloud about 80% or less); every other code is "other".
 # Added after the first results, on review (the first version described such a subgroup analysis as planned,
 # although its analysis plan did not include it, and did not run it).
 POLICE_CLEAR_CODE = 1
