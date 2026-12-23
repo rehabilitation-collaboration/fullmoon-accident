@@ -57,6 +57,16 @@ def table1(r) -> str:
     return table(["", "All nights", "Full-moon nights", "Other nights"], rows)
 
 
+def table3() -> str:
+    """The words and weights that turn a night weather summary into tenths of cloud (config.py)."""
+    names = {"快晴": "Clear", "薄曇": "Thin cloud", "晴": "Fine", "曇": "Cloudy", "後一時": "Then briefly", "後時々": "Then at times",
+             "後": "Then", "一時": "Briefly", "時々": "At times"}
+    rows = [[f"{names[w]} ({w})", f"{v:.1f} tenths"] for w, v in C.CLOUD_BASE]
+    rows.append(["Rain, snow, sleet, drizzle, fog or thunder", f"{C.CLOUD_PRECIP_VALUE:.1f} tenths"])
+    rows += [[f"{names[w]} ({w})", f"weights {a:.1f} before, {b:.1f} after"] for w, a, b in C.CLOUD_SEPARATORS]
+    return table(["Word in the summary", "Value or weights"], rows)
+
+
 def table2(r) -> str:
     """Every conditional Poisson estimate with its P under the three ways of estimating standard errors: clustered by
     lunar cycle (used for the intervals), the planned Pearson-scaled ones, and clustered by night."""
@@ -114,8 +124,9 @@ def main() -> None:
     r = json.loads((C.RESULTS / "results.json").read_text())
     (C.RESULTS / "table1.md").write_text(table1(r))
     (C.RESULTS / "table2.md").write_text(table2(r))
+    (C.RESULTS / "table3.md").write_text(table3())
     figure1(r, C.RESULTS / "figure1.png")
-    print("wrote table1.md table2.md figure1.png in", C.RESULTS)
+    print("wrote table1.md table2.md table3.md figure1.png in", C.RESULTS)
 
 
 if __name__ == "__main__":
