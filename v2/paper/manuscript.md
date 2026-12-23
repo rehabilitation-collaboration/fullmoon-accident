@@ -8,7 +8,7 @@ Corresponding author: Mizuki Shirai, rehabilitation.collaboration@gmail.com. ORC
 
 ## Notice of Retraction and Replacement
 
-Date of this notice: 15 December 2026.
+Date of this notice: 24 December 2026.
 
 This article replaces the version posted on SSRN on 27 July 2026 (abstract 7157582), which is retracted. An audit in December 2026 found errors that changed its main conclusion. Cloud cover was one national value per night, not the cover near each accident. Standard errors ignored overdispersion. The data counted dawn accidents as dark-night accidents, missed accidents reported late for December 2024, and misread some weather summaries. With these errors corrected, neither the reported 6.1% increase on full-moon nights with 7 tenths of cloud or less nor the 8.0% decrease above 7 tenths is clearly seen. The cut-off had been chosen after seeing the results; this version keeps it only to test that claim. The analysis was redone and the text rewritten. The first version is kept in the repository under the tag v1.0-as-posted, and every corrected item is listed in CORRECTIONS.md there.
 
