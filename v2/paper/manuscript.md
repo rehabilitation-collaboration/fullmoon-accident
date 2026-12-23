@@ -42,13 +42,13 @@ We used a time-stratified case-crossover design, analysed with conditional Poiss
 
 ### Nights, full moon and holidays
 
-A night ran from 09:00 to 09:00 Japan Standard Time, which gave 2,192 nights from 1 January 2019 to 31 December 2024. We counted accidents coded by the police as night proper. The hour after sunset and the hour before sunrise have their own codes and were not counted. A night was a full-moon night when at least 98% of the lunar disc, seen from the centre of the Earth, was lit at 21:00 on its first date. The first version stated the 98% threshold only. Its code used the time and place of each accident and also required a lunar age near full moon. The plan of this version fixed the time, which the audit had also used, and the viewpoint. The police holiday code was used to mark public holidays and days before a public holiday. On 9 dates the records of a single date carried different codes, and we used the code that most of them carried.
+A night ran from 09:00 to 09:00 Japan Standard Time, which gave 2,192 nights from 1 January 2019 to 31 December 2024. We counted accidents coded by the police as night proper. The hour after sunset and the hour before sunrise have their own codes and were not counted. A night was a full-moon night when at least 98% of the lunar disc, seen from the centre of the Earth, was lit at 21:00 on its first date. The police holiday code was used to mark public holidays and days before a public holiday. On 9 dates the records of a single date carried different codes, and we used the code that most of them carried.
 
 ### Cloud cover
 
 Cloud cover came from the night weather summaries (18:00 to 06:00) of the Japan Meteorological Agency daily data [11]. Of the 50 stations used in the first version, Chiba and Yamaguchi had no night summaries and were left out. Each accident with valid coordinates was linked to the nearest of the remaining 48 stations by great-circle distance and to that station's summary for the same night. No person-level data were linked.
 
-The summaries are short phrases, not measurements. We turned each phrase into tenths of cloud with the values and weights of the first version (Table 3). A phrase was split at its joining words, and the values of its parts were averaged with the weights. Unlike the first version, it was split at "then" before "briefly" and "at times", as the agency defines these terms [12]. Notes on accompanying phenomena were dropped, and a part with no listed word made the summary missing.
+The summaries are short phrases, not measurements. We split each phrase at all of its joining words, gave each part the value of its weather word, and averaged the parts with the weights in Table 3. The order of splitting follows the agency's definitions of these terms [12]. Notes on accompanying phenomena were dropped, and a part with no listed word made the summary missing.
 
 The result is a score, not observed cloud cover. In the agency's definitions, fine means total cloud of 2 to 8 tenths and thin cloud means 9 tenths or more, mostly high cloud [12]. Nights of thin cloud, and some nights with brief rain, still scored 7 tenths or less. We split the score at 7 tenths only to test the claim of the first version.
 
@@ -58,13 +58,13 @@ The main model counted accidents per night and compared full-moon nights with ot
 
 Strata with no accident or a single row carry no information and were dropped. We programmed the conditional likelihood ourselves because a common implementation drops strata in which all counts are equal. On simulated data, the program gave the same estimates as a Poisson model with one indicator per stratum.
 
-Table 2 gives P values from three kinds of standard error. The first, also used for the confidence intervals, was clustered by lunar cycle, from one new moon to the next. Full-moon nights come in runs within a cycle, and all stations share each night. These standard errors came from a cluster-robust sandwich estimator multiplied by G/(G-1), where G is the number of clusters [13], with the t distribution with G-1 degrees of freedom. The second, planned for the main and cloud models, multiplied the model variances by the Pearson dispersion and used the normal distribution. The third was clustered by night in the same way as the first. It allows for correlation between stations but not between nights, and does not apply to the main model, which has one row per night.
+Table 2 gives P values from three kinds of standard error. The first, also used for the confidence intervals, was clustered by lunar cycle, from one new moon to the next. Full-moon nights come in runs within a cycle, and all stations share each night. These standard errors came from a cluster-robust sandwich estimator multiplied by G/(G-1), where G is the number of clusters [13], with the t distribution with G-1 degrees of freedom. The second, planned for the main and cloud models, multiplied the model variances by the Pearson dispersion and used the normal distribution. The third was clustered by night in the same way as the first. It allows for correlation within a night but not between nights, and does not apply to the main model, which has one row per night.
 
 Analyses used Python 3.14.3, SciPy 1.16.3, statsmodels 0.14.6 and PyEphem 4.2.1; all package versions are listed in the repository.
 
 ### Sensitivity analyses and analysis plan
 
-Three sensitivity analyses were carried over from the first version. The first left out 2020 and 2021, the years most affected by the COVID-19 pandemic, in both the main and the cloud model. The second fitted the main model as a negative binomial model with one indicator per stratum and its dispersion estimated from the data [14]. Its standard errors came from that model and did not allow for clustering. The third restricted the cloud model to accidents within 30 km of their station. The plan for this version, including the full-moon definition, the cut-off and these analyses, was fixed on 14 December 2026, and the scripts were committed before the first run (commit fd0161b). Before planning, the author had seen the results of the first version and of the audit, which included cloud estimates by nearest station. Four changes followed the first results. The negative binomial model was refitted by profile likelihood because the first fit did not converge. After review of a draft, the standard errors were changed from scaling by the Pearson dispersion to clustering by lunar cycle, standard errors clustered by night were added for comparison, and the police-weather model was added.
+Three sensitivity analyses were carried over from the first version. The first left out 2020 and 2021, the years most affected by the COVID-19 pandemic, in both the main and the cloud model. The second fitted the main model as a negative binomial model with one indicator per stratum and its dispersion estimated from the data [14]. Its standard errors came from that model and did not allow for clustering. The third restricted the cloud model to accidents within 30 km of their station. The plan for this version, including the full-moon definition, the cut-off and these analyses, was fixed on 14 December 2026, and the scripts were committed before the first run (commit fd0161b). Before planning, the author had seen the results of the first version and of the audit, which included estimates with this full-moon definition and cloud estimates by nearest station. Table 4 lists the changes from the first version and from the plan.
 
 ## Results
 
@@ -140,9 +140,13 @@ The findings apply to police-reported injury accidents at night in Japan. Whethe
 
 [[Table 2: ../results/table2.md]]
 
-**Table 3.** Values and weights that turned the night weather summaries into tenths of cloud. When a part held more than one word, the word nearest the top was used.
+**Table 3.** Words of the night weather summaries, with their values in tenths of cloud and the weights of joining words. Phrases are split at the joining words, and weather words are looked for, in the order shown.
 
 [[Table 3: ../results/table3.md]]
+
+**Table 4.** Changes from the first version and from the plan of this version. Before and after refer to the first results of this version.
+
+[[Table 4: ../results/table4.md]]
 
 **Figure 1.** Rate ratios for full-moon nights on all nights and by cloud cover at the nearest weather station, with two sensitivity analyses of the cloud model. Bars are 95% confidence intervals.
 

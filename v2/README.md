@@ -33,7 +33,8 @@ python -I v2/paper/build.py
 ```
 
 `run.py` writes every number to `results/results.json`; `report.py` makes
-`results/table1.md`, `results/table2.md` and `results/figure1.png` from that file,
+`results/table1.md`, `results/table2.md` and `results/figure1.png` from that file, and `results/table3.md` and
+`results/table4.md` from the settings and the record of changes,
 and `paper/build.py` writes the manuscript and its PDF with the numbers from that file.
 
 ## What the analysis does
