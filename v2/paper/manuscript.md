@@ -64,7 +64,7 @@ Analyses used Python 3.14.3, SciPy 1.16.3, statsmodels 0.14.6 and PyEphem 4.2.1;
 
 ### Sensitivity analyses and analysis plan
 
-Three sensitivity analyses were carried over from the first version. The first left out 2020 and 2021, the years most affected by the COVID-19 pandemic, in both the main and the cloud model. The second fitted the main model as a negative binomial model with one indicator per stratum and its dispersion estimated from the data [14]. Its standard errors came from that model and did not allow for clustering. The third restricted the cloud model to accidents within 30 km of their station. The plan for this version, including the full-moon definition, the cut-off and these analyses, was fixed on 14 December 2026, and the scripts were committed before the first run (commit fd0161b). Before planning, the author had seen the results of the first version and of the audit, which included estimates with this full-moon definition and cloud estimates by nearest station. Table 4 lists the changes from the first version and from the plan.
+Three sensitivity analyses were carried over from the first version. The first left out 2020 and 2021, the years most affected by the COVID-19 pandemic, in both the main and the cloud model. The second fitted the main model as a negative binomial model with one indicator per stratum and its dispersion estimated from the data [14]. Its standard errors came from that model and did not allow for clustering. The third restricted the cloud model to accidents within 30 km of their station. The plan for this version, including the full-moon definition, the cut-off and these analyses, was fixed on 14 December 2026, and the scripts were committed before the first run (commit fd0161b). Before planning, the author had seen the results of the first version and of the audit, which included estimates with this full-moon definition and cloud estimates by nearest station. Table 4 lists the main changes from the first version and from the plan; CORRECTIONS.md in the repository lists every corrected item.
 
 ## Results
 
@@ -140,11 +140,11 @@ The findings apply to police-reported injury accidents at night in Japan. Whethe
 
 [[Table 2: ../results/table2.md]]
 
-**Table 3.** Words of the night weather summaries, with their values in tenths of cloud and the weights of joining words. Phrases are split at the joining words, and weather words are looked for, in the order shown.
+**Table 3.** Words of the night weather summaries, with their values in tenths of cloud and the weights of joining words. Phrases are split at the joining words, and weather words are looked for, in the order shown. The values and weights are those of the first version.
 
 [[Table 3: ../results/table3.md]]
 
-**Table 4.** Changes from the first version and from the plan of this version. Before and after refer to the first results of this version.
+**Table 4.** Main changes from the first version and from the plan of this version. Before and after refer to the first results of this version.
 
 [[Table 4: ../results/table4.md]]
 
