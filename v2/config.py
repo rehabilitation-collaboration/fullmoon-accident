@@ -55,8 +55,9 @@ MOON_HOUR_UTC = 12
 FULL_MOON_FRACTION = 0.98
 
 # JMA night weather summary (18:00-06:00) read as cloud cover in tenths.
-# Base values and weights are those of the original paper; only the order of the
-# separators is corrected (後 first, as JMA defines のち as a change within the period).
+# Base values and weights are those of the original paper; the order of the
+# separators is corrected (後 first, as JMA defines のち as a change within the period), and a
+# phrase is split at every separator, not once.
 CLOUD_BASE = [("快晴", 0.5), ("薄曇", 6.5), ("晴", 5.0), ("曇", 9.5)]
 CLOUD_PRECIP_WORDS = ["大雨", "雨", "大雪", "雪", "雷", "みぞれ", "霧雨", "霧"]
 CLOUD_PRECIP_VALUE = 9.5

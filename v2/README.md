@@ -33,7 +33,8 @@ python -I v2/paper/build.py
 ```
 
 `run.py` writes every number to `results/results.json`; `report.py` makes
-`results/table1.md`, `results/table2.md` and `results/figure1.png` from that file,
+`results/table1.md`, `results/table2.md` and `results/figure1.png` from that file, and `results/table3.md` and
+`results/table4.md` from the settings and the record of changes,
 and `paper/build.py` writes the manuscript and its PDF with the numbers from that file.
 
 ## What the analysis does
@@ -44,8 +45,9 @@ and `paper/build.py` writes the manuscript and its PDF with the numbers from tha
   year x month x weekday, separate marks for public holidays and days before a holiday,
   standard errors clustered by lunar cycle (nights from one new moon to the next; cluster-robust
   sandwich times G/(G-1), t with G-1 degrees of freedom). The cloud analysis uses the same standard errors.
-- Cloud cover from the night summary text: `cloud.text_to_cloud`, with the values, separators and
+- Cloud cover from the night summary text: `cloud.text_to_cloud`, with the values and
   weights of the first version in `config.py` (`CLOUD_BASE`, `CLOUD_PRECIP_WORDS`, `CLOUD_SEPARATORS`).
+  Unlike the first version, a text is split at every separator.
   Separators are tried in the order 後一時, 後時々, 後, 一時, 時々. Each part takes the value of the
   first word found in it, checked in the order 快晴, 薄曇, 晴, 曇 and then the words of
   `CLOUD_PRECIP_WORDS`; a part with none of them makes the whole text empty. Notes after 「、」 are
